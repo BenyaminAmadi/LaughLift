@@ -1,0 +1,158 @@
+/* ========= BACKGROUND ========= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    background: linear-gradient(270deg, #000000, #FFD700, #000000, #FFD700);
+    background-size: 800% 800%;
+    animation: gradientBG 20s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ========= STARS ========= */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: transparent;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow:
+        5vw 10vh #fff, 10vw 20vh #FFD700, 15vw 15vh #fff, 20vw 30vh #FFD700,
+        25vw 25vh #fff, 30vw 40vh #FFD700, 35vw 10vh #fff, 40vw 50vh #FFD700,
+        45vw 35vh #fff, 50vw 60vh #FFD700, 55vw 20vh #fff, 60vw 70vh #FFD700,
+        65vw 40vh #fff, 70vw 80vh #FFD700, 75vw 55vh #fff, 80vw 30vh #FFD700,
+        85vw 60vh #fff, 90vw 20vh #FFD700, 95vw 50vh #fff, 100vw 10vh #FFD700;
+    animation: twinkle 5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes twinkle {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+    50% { transform: translate(5px, -5px) scale(1.2); opacity: 1; }
+}
+
+/* ========= CONTAINER ========= */
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========= PROFILE PIC ========= */
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: white;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 4px solid rgba(255, 215, 0, 0.3);
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========= HEADINGS ========= */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+p {
+    max-width: 600px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* ========= BUTTONS ========= */
+.buttons a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin: 10px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.buttons a:hover i {
+    animation: icon-bounce 0.5s;
+}
+
+.buttons a:hover {
+    background: rgba(255, 215, 0, 0.2);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+    transform: translateY(-3px);
+}
+
+@keyframes icon-bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+    .profile-pic {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* ========= CONTACT PAGE ========= */
+.email-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 20px 40px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.email-box i {
+    transition: transform 0.3s ease;
+}
+
+.email-box:hover i {
+    transform: rotate(-20deg) scale(1.2);
+}
